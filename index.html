@@ -379,6 +379,59 @@ select{padding-right:30px}
 }
 @media print{.manual-toolbar{display:none!important}}
 
+/* Guardado de versiones y seguimiento de cargas. */
+.version-toolbar{display:flex;align-items:center;gap:13px;padding:15px 17px;background:#fff;border:1px solid #cfdee4;border-radius:12px;margin-bottom:16px;box-shadow:0 3px 12px #173d5010}
+.version-toolbar-icon,.saved-version-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:11px;background:#e1f3ef;color:#167b78}
+.version-toolbar-icon svg,.saved-version-icon svg{width:23px;height:23px}
+.version-toolbar b,.version-option b,.saved-version b{display:block;color:#1b3e50;font-size:15px;overflow-wrap:anywhere}
+.version-toolbar small,.version-option small,.saved-version small{display:block;color:#647d89;font-size:13px;line-height:1.45;margin-top:4px}
+.version-toolbar .line-actions{flex-shrink:0;gap:8px}
+.version-info,.pending-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.version-info>div,.pending-metric{border:1px solid #dce8ed;border-radius:11px;background:#f4f9fa;padding:14px;min-width:0}
+.version-info strong,.pending-metric strong{display:block;font-size:26px;line-height:1.2;font-weight:800;color:#234557;font-variant-numeric:tabular-nums}
+.version-info span,.pending-metric span{display:block;font-size:13px;font-weight:650;color:#536e7d;line-height:1.35;margin-top:5px}
+.version-options{display:flex;flex-direction:column;gap:9px;margin:15px 0 22px}
+.version-option,.saved-version{display:flex;gap:12px;align-items:center;padding:13px 12px;border:1px solid #dde8ed;border-radius:11px;margin-bottom:8px}
+.version-option{background:#f7fafb}
+.version-option button{flex-shrink:0;white-space:normal}
+.saved-version-icon{width:37px;height:37px;background:#e9f2f5;color:#397b89}
+.saved-version-icon svg{width:20px;height:20px}
+.saved-version .line-actions{flex-shrink:0}
+.pending-panel{margin-bottom:17px}
+.pending-panel .panel-head{align-items:center;gap:12px}
+.pending-panel .panel-head .field{min-width:180px;margin-bottom:0}
+.pending-metrics{margin:3px 0 13px}
+.pending-metric:nth-child(2){background:#fffaed;border-color:#f2e3c1}
+.pending-metric:nth-child(2) strong{color:#926010}
+.pending-metric:nth-child(3){background:#fff4f3;border-color:#f3dad7}
+.pending-metric:nth-child(3) strong{color:#aa4c43}
+.pending-ok{display:flex;align-items:center;gap:9px;padding:12px 14px;background:#edf8f3;border:1px solid #cfe9da;border-radius:9px;color:#246a53;font-weight:600;font-size:14px;line-height:1.4}
+.pending-ok svg{width:20px;height:20px;flex:none}
+.pending-detail{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pending-detail .form-note{flex:1;min-width:180px;margin:0;font-size:13px}
+.pending-table{margin-top:14px;max-height:450px;overflow:auto}
+.pending-table th{position:sticky;top:0;z-index:1;background:#f0f5f7}
+.pending-subject b,.pending-subject small{display:block}
+.pending-subject small{margin-top:4px;color:#64808d;font-size:12px}
+.pending-table .btn{white-space:nowrap}
+@media(max-width:760px){
+ .version-toolbar{padding:12px;flex-wrap:wrap;gap:10px}
+ .version-toolbar .line-actions{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr}
+ .version-toolbar .line-actions .btn{white-space:normal;justify-content:center}
+ .version-toolbar-icon{width:34px;height:34px}
+ .version-toolbar .grow{min-width:140px}
+ .version-option,.saved-version{flex-wrap:wrap}
+ .version-option>.btn,.saved-version .line-actions{flex:1 1 100%}
+ .saved-version .line-actions .btn{flex:1}
+ .pending-panel .panel-head{align-items:stretch}
+ .pending-panel .panel-head .field{min-width:0}
+ .pending-metrics,.version-info{gap:6px}
+ .pending-metric,.version-info>div{padding:10px 8px}
+ .pending-metric strong,.version-info strong{font-size:22px}
+ .pending-metric span,.version-info span{font-size:11px;overflow-wrap:anywhere}
+}
+@media print{.version-toolbar,.pending-panel{display:none!important}}
+
 </style></head><body>
 <div class="shell"><aside id="sidebar"><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="22" rx="5"/><path d="M10 3v6M22 3v6M4 13h24m-17 6 4 4 7-7"/></svg></div><div><b>HorarioDocente</b><small>Gestión escolar</small></div></div><div class="school"><span class="school-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5-9 5-9-5Zm3 2v6a12 12 0 0 0 12 0v-6m3-2v8"/></svg></span><div><b id="schoolname">Mi institución</b><small>Organización académica</small></div></div><nav id="nav"></nav><div class="side-bottom"><span class="local-dot"></span><div><b>Datos guardados localmente</b><small>Exportá una copia de seguridad</small></div></div></aside>
 <main><header class="topbar"><button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="breadcrumb"><span>Gestión académica</span><span class="separator">/</span><b id="breadcrumb">Panel general</b></div><button class="btn ghost desktop" id="printBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 11h1"/></svg> Imprimir</button><button class="btn primary" data-action="absence-new"><span class="plus-icon" aria-hidden="true">+</span><span>Registrar ausencia</span></button></header><div class="content" id="content"></div></main></div>
@@ -827,7 +880,172 @@ function dashboard(){
 function intervalsAfter(m,i){const next=state.slots[i+1];if(!m.end||!next?.start||m.end>=next.start)return [];let cursor=m.end,items=[];const breaks=(state.breaks||[]).filter(b=>b.start>=m.end&&b.end<=next.start).sort((a,b)=>a.start.localeCompare(b.start));for(const b of breaks){if(cursor<b.start)items.push({start:cursor,end:b.start,label:'Intervalo sin actividad indicada',pending:true});items.push(b);cursor=b.end}if(cursor<next.start)items.push({start:cursor,end:next.start,label:'Intervalo sin actividad indicada',pending:true});return items}
 function breakRowsAfter(m,i){return intervalsAfter(m,i).map(b=>'<tr class="break-row '+(b.pending?'gap-row':'')+'"><td class="break-time">'+esc(b.start)+'–'+esc(b.end)+'</td><td colspan="5" class="break-label">'+esc(b.label)+'</td></tr>').join('')}
 function intervalSettingsRows(m,i){return intervalsAfter(m,i).map(b=>[badge(b.label,b.pending?'amber':'blue'),esc(b.start),esc(b.end),'—'])}
-function schedulePage(){let arr=filter.type==='course'?state.courses:state.teachers;if(!arr.some(a=>a.id===filter[filter.type]))filter[filter.type]=arr[0]?.id||'';let chosen=filter[filter.type],match=l=>l&&(filter.type==='course'?l.course===chosen:teaches(l,chosen)),sch=state.schedule.filter(x=>match(lBy(x.load))),loadTotal=state.loads.filter(match).reduce((n,l)=>n+l.hours,0),conflicts=new Set(reviewConflicts().flatMap(c=>c.classes.map(x=>x.id)));let cells=state.slots.map((m,i)=>'<tr><td class="time-cell"><b>Módulo '+(i+1)+'</b>'+(m.start?time(m):'Hora a confirmar')+'</td>'+DAYS.map((d,day)=>{let items=sch.filter(x=>x.day===day&&x.module===m.id);let slots=items.length?items:[null];return '<td><div class="multi-slot">'+slots.map(x=>{let l=x&&lBy(x.load);return '<button class="slot '+(l?'filled':'')+(x&&(conflicts.has(x.id)||classOutside(x)||classManualUnavailable(x)||classCourseOverlap(x))?' conflict':'')+'" style="'+(l?cellStyle(l.subject):'')+'" data-action="slot" '+(x?'draggable="true"':'')+' data-day="'+day+'" data-module="'+m.id+'" data-id="'+(x?.id||'')+'">'+(l?'<b>'+esc(l.subject)+'</b><small>'+esc(filter.type==='course'?teacherNames(l):cBy(l.course)?.name)+'</small>'+(conflicts.has(x.id)?'<small class="conflict-label">Revisar coincidencia</small>':'')+(classOutside(x)?'<small class="conflict-label">Fuera de franja DDJJ</small>':'')+(classManualUnavailable(x)?'<small class="conflict-label">No disponible</small>':'')+(classCourseOverlap(x)?'<small class="conflict-label">Cruce del curso</small>':'')+'<span class="edit-mark">✎</span>':'<span>＋</span>')+'</button>'}).join('')+'</div></td>'}).join('')+'</tr>'+breakRowsAfter(m,i)).join('');return head('Horarios semanales','Editá, mové o intercambiá clases de forma manual.',button('Nuevo docente','teacher-new','ghost')+button('Revisar cruces','goto','ghost',{page:'review'})+button('Exportar CSV','schedule-export','ghost')+button('Generar horario','generate','primary'))+'<div class="panel"><div class="manual-toolbar"><div class="manual-toolbar-icon">'+icon('schedule')+'</div><div class="grow"><b>Edición directa</b><small>Arrastrá una clase para moverla o intercambiarla. También podés tocar cualquier módulo para editarlo o agregar una clase.</small></div><button class="btn ghost small-btn" data-action="manual-undo" '+(manualUndo?'':'disabled')+'>Deshacer último ajuste</button></div><div class="filters"><div class="field filter-field"><label>Vista</label><select id="scheduleType"><option value="course" '+(filter.type==='course'?'selected':'')+'>Por curso</option><option value="teacher" '+(filter.type==='teacher'?'selected':'')+'>Por docente</option></select></div><div class="field filter-field"><label>'+(filter.type==='course'?'Curso':'Docente')+'</label><select id="scheduleTarget">'+opts(arr,chosen,'Seleccionar')+'</select></div><div style="margin-left:auto">'+badge(sch.length+' de '+loadTotal+' módulos',sch.length===loadTotal&&loadTotal?'green':'blue')+'</div></div>'+(chosen?'<div class="table-wrap"><table class="schedule"><thead><tr><th>Horario</th>'+DAYS.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+cells+'</tbody></table></div><p class="scroll-hint">Tocá una clase o un módulo vacío para editarlo. En ámbar se marcan superposiciones y restricciones; se permiten excepciones con confirmación.</p>':empty('Agregá docentes, cursos y cargas horarias.'))+'</div>'}
+function schedulePage(){let arr=filter.type==='course'?state.courses:state.teachers;if(!arr.some(a=>a.id===filter[filter.type]))filter[filter.type]=arr[0]?.id||'';let chosen=filter[filter.type],match=l=>l&&(filter.type==='course'?l.course===chosen:teaches(l,chosen)),sch=state.schedule.filter(x=>match(lBy(x.load))),loadTotal=state.loads.filter(match).reduce((n,l)=>n+l.hours,0),conflicts=new Set(reviewConflicts().flatMap(c=>c.classes.map(x=>x.id)));let cells=state.slots.map((m,i)=>'<tr><td class="time-cell"><b>Módulo '+(i+1)+'</b>'+(m.start?time(m):'Hora a confirmar')+'</td>'+DAYS.map((d,day)=>{let items=sch.filter(x=>x.day===day&&x.module===m.id);let slots=items.length?items:[null];return '<td><div class="multi-slot">'+slots.map(x=>{let l=x&&lBy(x.load);return '<button class="slot '+(l?'filled':'')+(x&&(conflicts.has(x.id)||classOutside(x)||classManualUnavailable(x)||classCourseOverlap(x))?' conflict':'')+'" style="'+(l?cellStyle(l.subject):'')+'" data-action="slot" '+(x?'draggable="true"':'')+' data-day="'+day+'" data-module="'+m.id+'" data-id="'+(x?.id||'')+'">'+(l?'<b>'+esc(l.subject)+'</b><small>'+esc(filter.type==='course'?teacherNames(l):cBy(l.course)?.name)+'</small>'+(conflicts.has(x.id)?'<small class="conflict-label">Revisar coincidencia</small>':'')+(classOutside(x)?'<small class="conflict-label">Fuera de franja DDJJ</small>':'')+(classManualUnavailable(x)?'<small class="conflict-label">No disponible</small>':'')+(classCourseOverlap(x)?'<small class="conflict-label">Cruce del curso</small>':'')+'<span class="edit-mark">✎</span>':'<span>＋</span>')+'</button>'}).join('')+'</div></td>'}).join('')+'</tr>'+breakRowsAfter(m,i)).join('');return head('Horarios semanales','Editá, mové o intercambiá clases de forma manual.',button('Nuevo docente','teacher-new','ghost')+button('Revisar cruces','goto','ghost',{page:'review'})+button('Exportar CSV','schedule-export','ghost')+button('Generar horario','generate','primary'))+scheduleVersionToolbar()+pendingLoadPanel()+'<div class="panel"><div class="manual-toolbar"><div class="manual-toolbar-icon">'+icon('schedule')+'</div><div class="grow"><b>Edición directa</b><small>Arrastrá una clase para moverla o intercambiarla. También podés tocar cualquier módulo para editarlo o agregar una clase.</small></div><button class="btn ghost small-btn" data-action="manual-undo" '+(manualUndo?'':'disabled')+'>Deshacer último ajuste</button></div><div class="filters"><div class="field filter-field"><label>Vista</label><select id="scheduleType"><option value="course" '+(filter.type==='course'?'selected':'')+'>Por curso</option><option value="teacher" '+(filter.type==='teacher'?'selected':'')+'>Por docente</option></select></div><div class="field filter-field"><label>'+(filter.type==='course'?'Curso':'Docente')+'</label><select id="scheduleTarget">'+opts(arr,chosen,'Seleccionar')+'</select></div><div style="margin-left:auto">'+badge(sch.length+' de '+loadTotal+' módulos',sch.length===loadTotal&&loadTotal?'green':'blue')+'</div></div>'+(chosen?'<div class="table-wrap"><table class="schedule"><thead><tr><th>Horario</th>'+DAYS.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+cells+'</tbody></table></div><p class="scroll-hint">Tocá una clase o un módulo vacío para editarlo. En ámbar se marcan superposiciones y restricciones; se permiten excepciones con confirmación.</p>':empty('Agregá docentes, cursos y cargas horarias.'))+'</div>'}
+// Versiones del horario: cada copia guarda la planificación semanal y sus referencias,
+// no reemplaza el registro de ausencias ni las DDJJ actuales.
+const deepCopy=x=>JSON.parse(JSON.stringify(x));
+function scheduleVersions(s=state){return Array.isArray(s.scheduleVersions)?s.scheduleVersions:[]}
+function makeTimetableVersion(s,name,kind='manual'){
+ const data={};
+ for(const k of ['teachers','courses','loads','slots','schedule','breaks','availabilityDeclarations','availabilityVersion','clockVersion','sourceVersion','reviewNotes']){
+  if(s[k]!==undefined)data[k]=deepCopy(s[k]);
+ }
+ return {id:id(),name:String(name).trim(),savedAt:new Date().toISOString(),kind,data};
+}
+function versionDate(s){
+ const d=new Date(s);return Number.isNaN(+d)?'Fecha sin registrar':d.toLocaleString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function validTimetableVersion(v){
+ if(!v||typeof v.id!=='string'||typeof v.name!=='string'||typeof v.savedAt!=='string'||!v.data)return false;
+ const d=v.data;
+ return validBackup({school:'Horario guardado',teachers:d.teachers,courses:d.courses,loads:d.loads,slots:d.slots,schedule:d.schedule,availabilityDeclarations:d.availabilityDeclarations,absences:[],replacements:[]});
+}
+function saveActiveVersion(name){
+ const next=deepCopy(state);
+ next.scheduleVersions=[...scheduleVersions(next),makeTimetableVersion(next,name)];
+ return commitTimetableState(next,'Horario guardado: '+name);
+}
+function commitTimetableState(next,success){
+ const previous=state,undo=manualUndo;state=next;
+ try{change();toast(success);return ''}
+ catch(e){state=previous;manualUndo=undo;render();return 'No se pudo guardar en el navegador. Exportá una copia y liberá espacio antes de intentar nuevamente.'}
+}
+function saveVersionModal(){
+ const defaultName='Horario '+new Date().toLocaleDateString('es-AR');
+ openModal('Guardar horario',actionForm(
+  '<div class="version-info wide"><div><strong>'+state.schedule.length+'</strong><span>módulos asignados</span></div><div><strong>'+totalHours()+'</strong><span>módulos de carga</span></div><div><strong>'+state.courses.length+'</strong><span>cursos</span></div></div>'+
+  field('Nombre de la versión','<input required name="versionName" value="'+esc(defaultName)+'" placeholder="Ej. Horario definitivo 2027" maxlength="100">','wide')+
+  '<p class="form-note wide">Se guardará una copia independiente de la grilla, las cargas horarias y los módulos. Podrás recuperarla sin sobrescribir otras versiones.</p>','Guardar versión'),f=>{
+   const name=String(f.get('versionName')||'').trim();if(!name)return 'Ingresá un nombre para guardar el horario.';
+   return saveActiveVersion(name);
+ });
+}
+function versionsModal(){
+ const list=scheduleVersions().slice().reverse();
+ openModal('Restablecer y recuperar horarios','<p class="form-note">Guardá distintas propuestas y volvé a cualquiera cuando lo necesites. Antes de restablecer se crea una copia automática del horario que está activo.</p>'+
+ '<div class="version-options"><div class="version-option"><div class="grow"><b>Restablecer horario original</b><small>Recupera la distribución y las cargas de las 18 planillas impresas. Conserva tu registro de docentes y cursos.</small></div>'+button('Restablecer original','version-original','ghost')+'</div>'+
+ '<div class="version-option"><div class="grow"><b>Vaciar la grilla</b><small>Borra solo las asignaciones de la semana. Conserva las materias, sus cargas, los docentes y los cursos para armar un horario de cero.</small></div>'+button('Vaciar horario','version-clear','danger')+'</div></div>'+
+ '<div class="candidate-heading"><h3>Versiones guardadas</h3>'+badge(list.length+(list.length===1?' versión':' versiones'),'blue')+'</div>'+
+ (list.length?list.map(v=>'<div class="saved-version"><div class="saved-version-icon">'+icon('schedule')+'</div><div class="grow"><b>'+esc(v.name)+'</b><small>'+esc(versionDate(v.savedAt))+' · '+(v.data?.schedule?.length||0)+' módulos'+(v.kind==='automatic'?' · Copia automática':'')+'</small></div><div class="line-actions">'+button('Recuperar','version-restore','primary small-btn',{id:v.id})+button('Eliminar','version-delete','danger small-btn',{id:v.id})+'</div></div>').join(''):empty('Todavía no guardaste ninguna versión.'))+
+ '<p class="form-note">Las versiones quedan en este navegador y también están incluidas al exportar una copia de seguridad completa desde Configuración.</p>'+
+ '<div class="form-actions">'+button('Cerrar','modal-close','ghost')+button('Guardar el actual','version-save','primary')+'</div>');
+}
+function activeClassSignature(s,x){
+ if(!x)return '';
+ const l=s.loads.find(y=>y.id===x.load),m=s.slots.find(y=>y.id===x.module);
+ return l&&m?JSON.stringify([l.course,l.subject,l.teacher,l.coTeachers||[],x.day,x.module,m.start,m.end]):'';
+}
+function planRestoreTimetable(v){
+ if(!validTimetableVersion(v))return {error:'La versión guardada no es válida.'};
+ const d=v.data,next=deepCopy(state),old=state;
+ // No eliminar registros de docentes, cursos, disponibilidad ni ausencias actuales.
+ for(const c of d.courses)if(!next.courses.some(x=>x.id===c.id))next.courses.push(deepCopy(c));
+ for(const t of d.teachers)if(!next.teachers.some(x=>x.id===t.id))next.teachers.push(deepCopy(t));
+ // Una ausencia registrada utiliza IDs de módulo; no borrarla si el horario antiguo no los tiene.
+ const missing=next.absences.filter(a=>a.modules.some(m=>!d.slots.some(slot=>slot.id===m)));
+ if(missing.length)return {error:'La versión tiene módulos diferentes de '+missing.length+' ausencias registradas. No se restauró para evitar perder esos datos. Exportá un respaldo y revisá los módulos.'};
+ next.loads=deepCopy(d.loads);next.schedule=deepCopy(d.schedule);next.slots=deepCopy(d.slots);
+ next.breaks=deepCopy(d.breaks||[]);next.clockVersion=d.clockVersion||1;
+ if(d.sourceVersion){next.sourceVersion=d.sourceVersion;next.reviewNotes=deepCopy(d.reviewNotes||[])}
+ // Solo reponer declaraciones faltantes; no sustituir correcciones o nuevas DDJJ.
+ next.availabilityDeclarations=next.availabilityDeclarations||[];
+ for(const r of d.availabilityDeclarations||[]){
+  if(!next.availabilityDeclarations.some(x=>x.id===r.id||(r.teacher&&x.teacher===r.teacher)))next.availabilityDeclarations.push(deepCopy(r));
+ }
+ if(d.availabilityVersion)next.availabilityVersion=Math.max(next.availabilityVersion||0,d.availabilityVersion);
+ for(const l of next.loads)for(const tid of teachersFor(l)){
+  const t=next.teachers.find(v=>v.id===tid);
+  if(t&&!t.unknown&&!t.subjects.some(s=>norm(s)===norm(l.subject)))t.subjects.push(l.subject);
+ }
+ next.replacements=next.replacements.filter(r=>{
+  const before=old.schedule.find(x=>x.id===r.classId),after=next.schedule.find(x=>x.id===r.classId);
+  return before&&after&&activeClassSignature(old,before)===activeClassSignature(next,after);
+ });
+ next.scheduleVersions=[...scheduleVersions(next),makeTimetableVersion(old,'Antes de recuperar '+v.name,'automatic')];
+ return {next,affected:old.replacements.length-next.replacements.length};
+}
+function restoreTimetable(v){
+ const plan=planRestoreTimetable(v);
+ if(plan.error){toast(plan.error);return}
+ const warning=plan.affected?' Se quitarán '+plan.affected+' coberturas de clases que cambiaron.':'';
+ if(!confirm('¿Recuperar «'+v.name+'»? Se reemplazarán la grilla, las cargas y los módulos activos. Se conservarán docentes, cursos y ausencias; se guardará una copia automática del horario actual.'+warning))return;
+ const err=commitTimetableState(plan.next,'Horario recuperado: '+v.name);
+ if(err){toast(err);return}
+ closeModal();if(current!=='schedule')go('schedule');pendingExpanded=true;render();
+}
+function restoreOriginalTimetable(){
+ const original=sourceState();applyDeclaredAvailability(original);
+ restoreTimetable(makeTimetableVersion(original,'Horario original de las planillas','original'));
+}
+function clearWeeklyTimetable(){
+ if(!state.schedule.length){toast('La grilla ya está vacía.');return}
+ const covers=state.replacements.length;
+ if(!confirm('¿Vaciar los '+state.schedule.length+' módulos de la grilla? Se guardará una versión automática antes de vaciar. Las cargas, los docentes, los cursos y las ausencias se mantienen.'+(covers?' Se quitarán '+covers+' coberturas asociadas a la grilla.':'')))return;
+ const next=deepCopy(state);next.scheduleVersions=[...scheduleVersions(next),makeTimetableVersion(state,'Antes de vaciar la grilla','automatic')];next.schedule=[];next.replacements=[];
+ const err=commitTimetableState(next,'Grilla vaciada; las cargas quedan pendientes.');
+ if(err){toast(err);return}
+ closeModal();if(current!=='schedule')go('schedule');pendingExpanded=true;render();
+}
+function deleteSavedTimetable(v){
+ if(!v||!confirm('¿Eliminar únicamente la versión «'+v.name+'»? El horario activo no se modificará.'))return;
+ const next=deepCopy(state);next.scheduleVersions=scheduleVersions(next).filter(x=>x.id!==v.id);
+ const err=commitTimetableState(next,'Versión eliminada.');
+ if(err){toast(err);return}versionsModal();
+}
+function scheduleVersionToolbar(){
+ const versions=scheduleVersions(),last=versions.filter(v=>v.kind==='manual').at(-1);
+ return '<div class="version-toolbar"><div class="version-toolbar-icon">'+icon('schedule')+'</div><div class="grow"><b>Versiones de horarios</b><small>'+(last?'Última copia: '+esc(last.name)+' · '+esc(versionDate(last.savedAt)):'Guardá el horario actual como una versión recuperable.')+'</small></div><div class="line-actions">'+button('Guardar horario','version-save','primary')+button('Restablecer / recuperar','version-manager','ghost')+'</div></div>';
+}
+
+// Comparación de la carga prevista, los módulos configurados y los efectivamente programados.
+let pendingExpanded=false,pendingScope='current',originalReference=null;
+function pendingLoadRows(scope=pendingScope){
+ const courseId=filter.type==='course'&&scope==='current'?filter.course:'';
+ const eligible=c=>!!cBy(c)&&(!courseId||c===courseId);
+ const map=new Map(),key=(c,subject)=>c+'|'+norm(subject);
+ function row(course,subject){const k=key(course,subject);if(!map.has(k))map.set(k,{course,subject,reference:0,configured:0,assigned:0,missingLoad:0,pending:0,loads:[],referenceLoads:[]});return map.get(k)}
+ if(state.sourceVersion){
+  originalReference=originalReference||sourceState().loads;
+  for(const l of originalReference)if(eligible(l.course)){const r=row(l.course,l.subject);r.reference+=l.hours;r.referenceLoads.push(l)}
+ }
+ const counts=new Map();
+ for(const x of state.schedule)counts.set(x.load,(counts.get(x.load)||0)+1);
+ for(const l of state.loads){
+  if(!eligible(l.course))continue;const r=row(l.course,l.subject),done=counts.get(l.id)||0;
+  r.configured+=l.hours;r.assigned+=done;r.pending+=Math.max(0,l.hours-done);r.loads.push(l);
+ }
+ return [...map.values()].map(r=>({...r,missingLoad:Math.max(0,r.reference-r.configured)}))
+  .filter(r=>r.pending||r.missingLoad).sort((a,b)=>(cBy(a.course)?.name||'').localeCompare(cBy(b.course)?.name||'','es',{numeric:true})||a.subject.localeCompare(b.subject,'es'));
+}
+function pendingLoadPanel(){
+ const rows=pendingLoadRows(),pendingHours=rows.reduce((n,r)=>n+r.pending,0),missing=rows.reduce((n,r)=>n+r.missingLoad,0),currentView=filter.type==='course';
+ return '<section class="panel pending-panel" id="pendingPanel"><div class="panel-head"><div><h2>Materias y cargas pendientes</h2><p>Controlá qué materias todavía necesitan carga o módulos en la grilla.</p></div><div class="field"><label for="pendingScope">Mostrar</label><select id="pendingScope">'+(currentView?'<option value="current" '+(pendingScope==='current'?'selected':'')+'>Curso de la grilla</option>':'')+'<option value="all" '+(!currentView||pendingScope==='all'?'selected':'')+'>Todos los cursos</option></select></div></div>'+
+ '<div class="pending-metrics"><div class="pending-metric"><strong>'+rows.length+'</strong><span>Materias a revisar</span></div><div class="pending-metric"><strong>'+pendingHours+'</strong><span>Módulos por ubicar</span></div><div class="pending-metric"><strong>'+missing+'</strong><span>Módulos de carga faltantes</span></div></div>'+
+ (!rows.length?'<div class="pending-ok">'+icon('schedule')+' Todas las cargas del alcance seleccionado están asignadas y no faltan módulos respecto a las planillas originales.</div>':
+ '<div class="pending-detail">'+button(pendingExpanded?'Ocultar detalle':'Ver materias pendientes','pending-toggle','ghost',{expanded:pendingExpanded?'no':'yes'})+'<span class="form-note">Carga faltante compara con las planillas originales; no es una exigencia si decidiste modificar la cantidad.</span></div>'+
+ (pendingExpanded?'<div class="table-wrap pending-table">'+table(['Curso / materia','Carga original','Configurados','Asignados','Falta ubicar','Falta carga','Acción'],rows.map(r=>[
+  '<div class="pending-subject"><b>'+esc(r.subject)+'</b><small>'+esc(cBy(r.course)?.name)+'</small></div>',r.reference||'—',r.configured,r.assigned,
+  r.pending?badge(r.pending+' módulos','amber'):'—',r.missingLoad?badge(r.missingLoad+' módulos','red'):'—',
+  button('Cargar clase','pending-class','primary small-btn',{course:r.course,subject:r.subject})
+ ]))+'</div>':''))+'</section>';
+}
+function openPendingClass(course,subject){
+ if(!cBy(course)){toast('No se encontró el curso.');return}
+ const key=norm(subject),loads=state.loads.filter(l=>l.course===course&&norm(l.subject)===key),l=loads.find(v=>state.schedule.filter(x=>x.load===v.id).length<v.hours);
+ const reference=(originalReference||sourceState().loads).find(v=>v.course===course&&norm(v.subject)===key);
+ const selected=l||loads[0]||reference;
+ const teacher=selected&&tBy(selected.teacher)&&!tBy(selected.teacher).unknown?selected.teacher:'';
+ const co=(selected?.coTeachers||[]).filter(t=>tBy(t)&&!tBy(t).unknown);
+ const open=[];
+ for(let day=0;day<5;day++)for(const m of state.slots){
+  if(!state.schedule.some(x=>x.day===day&&lBy(x.load)?.course===course&&overlap(m,mBy(x.module))))open.push({day,module:m.id});
+ }
+ const best=open.find(o=>teacher&&[teacher,...co].every(t=>available(tBy(t),o.day,o.module)&&!state.schedule.some(x=>x.day===o.day&&teaches(lBy(x.load),t)&&overlap(mBy(o.module),mBy(x.module)))))||open[0]||{day:0,module:state.slots[0]?.id};
+ if(!best.module){toast('Primero agregá un módulo horario.');return}
+ filter.type='course';filter.course=course;current='schedule';render();
+ slotModal(best.day,best.module,'',{course,teacher,subject,coTeachers:co});
+}
+
 function teachersPage(){return head('Docentes','Administrá el plantel y la disponibilidad semanal.',button('Ver franjas DDJJ','goto','ghost',{page:'availability'})+button('Nuevo docente','teacher-new','primary'))+'<div class="panel"><div class="panel-head"><h2>Plantel docente ('+state.teachers.length+')</h2></div>'+(state.teachers.length?table(['Docente','Materias','Módulos asignados','Disponibilidad','Acciones'],state.teachers.map(t=>['<div class="row-item" style="padding:0;border:0"><div class="avatar">'+esc(initials(t.name))+'</div><b>'+esc(t.name)+'</b></div>',t.subjects.map(s=>'<span class="subject-tag">'+esc(s)+'</span>').join('')||'—',state.loads.filter(l=>teaches(l,t.id)).reduce((n,l)=>n+l.hours,0),t.unknown?badge('Sin identificar','amber'):badge(declarationFor(state,t)?'DDJJ '+(declarationFor(state,t).partial?'por verificar':'cargada'):'Sin DDJJ',declarationFor(state,t)&&!declarationFor(state,t).partial?'green':'amber')+' '+badge((t.confirmed||[]).length+' módulos confirmados',(t.confirmed||[]).length?'green':'amber'),'<div class="line-actions">'+button('Disponibilidad','availability','ghost small-btn',{id:t.id})+button('Editar','teacher-edit','ghost small-btn',{id:t.id})+button('Eliminar','teacher-delete','danger small-btn',{id:t.id})+'</div>'])):empty('Todavía no registraste docentes.'))+'</div>'}
 function coursesPage(){return head('Cursos','Configurá las divisiones de la institución.',button('Nuevo curso','course-new','primary'))+'<div class="panel"><div class="panel-head"><h2>Cursos registrados ('+state.courses.length+')</h2></div>'+(state.courses.length?table(['Curso','Materias','Módulos semanales','Acciones'],state.courses.map(c=>['<b>'+esc(c.name)+'</b>',state.loads.filter(l=>l.course===c.id).length,state.loads.filter(l=>l.course===c.id).reduce((n,l)=>n+l.hours,0),'<div class="line-actions">'+button('Ver horario','course-view','ghost small-btn',{id:c.id})+button('Editar','course-edit','ghost small-btn',{id:c.id})+button('Eliminar','course-delete','danger small-btn',{id:c.id})+'</div>'])):empty('Agregá los cursos y divisiones de tu institución.'))+'</div>'}
 function loadsPage(){let rows=state.loads.map(l=>{let done=state.schedule.filter(x=>x.load===l.id).length;return [esc(cBy(l.course)?.name||'—'),'<b>'+esc(l.subject)+'</b>',esc(teacherNames(l)),l.hours,badge(done+' / '+l.hours,done===l.hours?'green':'amber'),'<div class="line-actions">'+button('Editar','load-edit','ghost small-btn',{id:l.id})+button('Eliminar','load-delete','danger small-btn',{id:l.id})+'</div>']});return head('Cargas horarias','Asigná una materia, un profesor y la cantidad de módulos semanales a cada curso.',button('Nueva carga','load-new','primary'))+'<div class="notice"><div>El generador utiliza las cargas horarias y la disponibilidad de cada docente para distribuir las clases.</div></div><div class="panel"><div class="panel-head"><h2>Materias y asignaciones</h2>'+badge(totalHours()+' módulos','blue')+'</div>'+(rows.length?table(['Curso','Materia','Docente','Módulos','Programados','Acciones'],rows):empty('Registrá una carga por cada materia que necesites planificar.'))+'</div>'}
@@ -887,7 +1105,7 @@ function declarationModal(row){
  });
 }
 
-function settingsPage(){return head('Configuración','Adaptá los horarios y administrá tus datos.')+'<div class="grid2"><div><section class="panel"><div class="panel-head"><h2>Institución</h2></div><form id="schoolForm">'+field('Nombre de la institución','<input name="school" required value="'+esc(state.school)+'">')+'<div class="form-actions"><button class="btn primary" type="submit">Guardar</button></div></form></section><section class="panel"><div class="panel-head"><h2>Módulos de clase</h2>'+button('Agregar módulo','module-new','primary small-btn')+'</div><p>Los mismos módulos se utilizan de lunes a viernes. Horario institucional confirmado. Los recreos y el intervalo de 09:00 a 09:10 no se consideran módulos de clase disponibles.</p>'+table(['Módulo','Desde','Hasta','Acción'],state.slots.flatMap((s,i)=>[[i+1,s.start||'A confirmar',s.end||'A confirmar','<div class="line-actions">'+button('Editar','module-edit','ghost small-btn',{id:s.id})+button('Eliminar','module-delete','danger small-btn',{id:s.id})+'</div>'],...intervalSettingsRows(s,i)]))+'</section></div><div><section class="panel"><h2>Datos y copias de seguridad</h2><p>Los datos se guardan en el navegador de este dispositivo. Exportá un archivo para respaldarlos o trasladarlos a otro equipo.</p><div class="actions" style="justify-content:flex-start">'+button('Exportar datos JSON','backup','primary')+button('Importar copia','import','ghost')+(localStorage.getItem(KEY+'-prev-demo')?button('Copia anterior a la carga','previous-source-backup','ghost'):'')+'</div><input type="file" id="importFile" accept="application/json,.json" hidden></section><section class="panel"><h2>Reiniciar aplicación</h2><p>Eliminá los datos y comenzá con una configuración vacía.</p>'+button('Borrar todos los datos','clear-demo','danger')+'</section></div></div>'}
+function settingsPage(){return head('Configuración','Adaptá los horarios y administrá tus datos.')+'<div class="grid2"><div><section class="panel"><div class="panel-head"><h2>Institución</h2></div><form id="schoolForm">'+field('Nombre de la institución','<input name="school" required value="'+esc(state.school)+'">')+'<div class="form-actions"><button class="btn primary" type="submit">Guardar</button></div></form></section><section class="panel"><div class="panel-head"><h2>Módulos de clase</h2>'+button('Agregar módulo','module-new','primary small-btn')+'</div><p>Los mismos módulos se utilizan de lunes a viernes. Horario institucional confirmado. Los recreos y el intervalo de 09:00 a 09:10 no se consideran módulos de clase disponibles.</p>'+table(['Módulo','Desde','Hasta','Acción'],state.slots.flatMap((s,i)=>[[i+1,s.start||'A confirmar',s.end||'A confirmar','<div class="line-actions">'+button('Editar','module-edit','ghost small-btn',{id:s.id})+button('Eliminar','module-delete','danger small-btn',{id:s.id})+'</div>'],...intervalSettingsRows(s,i)]))+'</section></div><div><section class="panel"><h2>Datos y copias de seguridad</h2><p>Los datos se guardan en el navegador de este dispositivo. Exportá un archivo para respaldarlos o trasladarlos a otro equipo. Las versiones de horarios guardadas se incluyen en la copia.</p><div class="actions" style="justify-content:flex-start">'+button('Exportar datos JSON','backup','primary')+button('Importar copia','import','ghost')+(localStorage.getItem(KEY+'-prev-demo')?button('Copia anterior a la carga','previous-source-backup','ghost'):'')+'</div><input type="file" id="importFile" accept="application/json,.json" hidden></section><section class="panel"><h2>Reiniciar aplicación</h2><p>Eliminá los datos y comenzá con una configuración vacía.</p>'+button('Borrar todos los datos','clear-demo','danger')+'</section></div></div>'}
 function teacherModal(t){
  const initial=t?'':'<div class="field wide teacher-availability-initial"><label>Disponibilidad inicial (opcional)</label><p class="form-note">Marcá los días y el horario de asistencia si los conocés. Si no marcás ningún día, queda por confirmar.</p><div class="checkbox-list day-checks">'+DAYS.map((d,i)=>'<label><input type="checkbox" name="attendDay" value="'+i+'">'+d+'</label>').join('')+'</div><div class="initial-hours">'+field('Desde','<input type="time" name="attendStart" value="07:30">')+field('Hasta','<input type="time" name="attendEnd" value="13:40">')+'</div><small>Para días u horas diferentes, luego editá Disponibilidad DDJJ.</small></div>';
  openModal(t?'Editar docente':'Nuevo docente',actionForm(
@@ -1027,11 +1245,11 @@ function manualRemove(classId,reduce){
  if(reduce&&l){l.hours=Math.max(state.schedule.filter(x=>x.load===l.id).length,l.hours-1);if(l.hours<=0)state.loads=state.loads.filter(v=>v.id!==l.id)}
  closeModal();change();toast(reduce?'Clase eliminada y carga reducida.':'Módulo pendiente de asignar.');
 }
-function slotModal(d,m,cid){
+function slotModal(d,m,cid,prefill={}){
  const x=state.schedule.find(v=>v.id===cid),l=x&&lBy(x.load);
  if(!state.courses.length||!state.teachers.some(t=>!t.unknown)){toast('Primero agregá un curso y un docente.');return}
- const course=l?.course||(filter.type==='course'?filter.course:state.courses[0]?.id)||'';
- const teacher=l?.teacher||(filter.type==='teacher'?filter.teacher:'')||'';
+ const course=l?.course||prefill.course||(filter.type==='course'?filter.course:state.courses[0]?.id)||'';
+ const teacher=l?.teacher||prefill.teacher||(filter.type==='teacher'?filter.teacher:'')||'';
  const teacherOptions=state.teachers.filter(t=>!t.unknown||t.id===l?.teacher||(l?.coTeachers||[]).includes(t.id));
  const modules=state.slots.map((slot,i)=>({id:slot.id,name:'Módulo '+(i+1)+' · '+time(slot)}));
  const days=DAYS.map((name,i)=>({id:String(i),name}));
@@ -1040,10 +1258,10 @@ function slotModal(d,m,cid){
  openModal(x?'Editar / mover clase':'Agregar clase',actionForm(
    heading+
    field('Curso',select('course',state.courses,course,'Seleccionar curso'),'wide')+
-   field('Materia','<input required name="subject" id="manualSubject" list="manualSubjects" placeholder="Elegí o escribí una materia" value="'+esc(l?.subject||'')+'"><datalist id="manualSubjects">'+subjects.map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>','wide')+
+   field('Materia','<input required name="subject" id="manualSubject" list="manualSubjects" placeholder="Elegí o escribí una materia" value="'+esc(l?.subject||prefill.subject||'')+'"><datalist id="manualSubjects">'+subjects.map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>','wide')+
    field('Docente',select('teacher',teacherOptions,teacher,'Seleccionar docente','id="manualTeacher" required'),'wide')+
-   field('Docente adicional (opcional)',select('co1',teacherOptions,l?.coTeachers?.[0]||'','Ninguno'))+
-   field('Otro docente adicional (opcional)',select('co2',teacherOptions,l?.coTeachers?.[1]||'','Ninguno'))+
+   field('Docente adicional (opcional)',select('co1',teacherOptions,l?.coTeachers?.[0]||prefill.coTeachers?.[0]||'','Ninguno'))+
+   field('Otro docente adicional (opcional)',select('co2',teacherOptions,l?.coTeachers?.[1]||prefill.coTeachers?.[1]||'','Ninguno'))+
    field('Día',select('day',days,String(d)))+
    field('Módulo',select('module',modules,m))+
    field('Si el destino ya tiene una clase','<select name="collision"><option value="swap">Intercambiar si es posible</option><option value="overlap">Conservar ambas con advertencia</option></select>','wide')+
@@ -1059,7 +1277,7 @@ function slotModal(d,m,cid){
   document.querySelector('#manualSubject').placeholder=t?.subjects?.length?'Ej. '+t.subjects[0]:'Escribí la materia';
  };
 }
-function generationModal(){if(!state.loads.length){toast('Agregá las cargas horarias antes de generar.');return}openModal('Generar horario automático',actionForm('<div class="field wide"><label>Modo de planificación</label><label class="checkbox-list"><input type="radio" name="mode" value="fill" checked> Completar los módulos pendientes</label><label class="checkbox-list"><input type="radio" name="mode" value="all"> Reorganizar todo el horario</label></div><div class="notice wide"><div>Se respetarán las franjas DDJJ completas, las restricciones de disponibilidad y los cruces entre docentes o cursos. Las franjas sin datos o con lectura pendiente se consideran sin confirmar. El generador puede dejar módulos sin asignar cuando no encuentre una distribución válida.</div></div>','Generar'),f=>{let all=f.get('mode')==='all';if(all&&(state.sourceVersion||state.replacements.length)&&!confirm('Reorganizar todo reemplazará la distribución impresa, incluidas las clases compartidas y las coberturas. Se conservará una copia anterior. ¿Continuar?'))return 'Elegí completar pendientes para conservar las planillas.';let result=generate(state,all?[]:state.schedule);if(all){if(result.length<state.schedule.length&&!confirm('El nuevo horario solo pudo ubicar '+result.length+' módulos de '+totalHours()+'. ¿Aplicarlo de todos modos?'))return 'Se conservó el horario anterior.';localStorage.setItem(KEY+'-prev-demo',JSON.stringify(state));state.replacements=[];}state.schedule=result;current='schedule';toast(result.length+' de '+totalHours()+' módulos programados. '+Math.max(0,totalHours()-result.length)+' pendientes.')})}
+function generationModal(){if(!state.loads.length){toast('Agregá las cargas horarias antes de generar.');return}openModal('Generar horario automático',actionForm('<div class="field wide"><label>Modo de planificación</label><label class="checkbox-list"><input type="radio" name="mode" value="fill" checked> Completar los módulos pendientes</label><label class="checkbox-list"><input type="radio" name="mode" value="all"> Reorganizar todo el horario</label></div><div class="notice wide"><div>Se respetarán las franjas DDJJ completas, las restricciones de disponibilidad y los cruces entre docentes o cursos. Las franjas sin datos o con lectura pendiente se consideran sin confirmar. El generador puede dejar módulos sin asignar cuando no encuentre una distribución válida.</div></div>','Generar'),f=>{let all=f.get('mode')==='all';if(all&&(state.sourceVersion||state.replacements.length)&&!confirm('Reorganizar todo reemplazará la distribución impresa, incluidas las clases compartidas y las coberturas. Se conservará una copia anterior. ¿Continuar?'))return 'Elegí completar pendientes para conservar las planillas.';let result=generate(state,all?[]:state.schedule);if(all){if(result.length<state.schedule.length&&!confirm('El nuevo horario solo pudo ubicar '+result.length+' módulos de '+totalHours()+'. ¿Aplicarlo de todos modos?'))return 'Se conservó el horario anterior.';localStorage.setItem(KEY+'-prev-demo',JSON.stringify(state));state.scheduleVersions=[...scheduleVersions(),makeTimetableVersion(state,'Antes de generar horario completo','automatic')];state.replacements=[];}state.schedule=result;current='schedule';toast(result.length+' de '+totalHours()+' módulos programados. '+Math.max(0,totalHours()-result.length)+' pendientes.')})}
 function absenceModal(){if(!state.teachers.length){toast('Primero registrá un docente.');return}openModal('Registrar ausencia',actionForm(field('Docente',select('teacher',state.teachers.filter(t=>!t.unknown),'','Seleccionar docente'),'wide')+field('Fecha','<input required type="date" name="date" value="'+today()+'">')+field('Motivo (opcional)','<input name="reason" placeholder="Licencia, enfermedad…">')+'<div class="field wide"><label>Módulos afectados</label><label class="checkbox-list"><input type="checkbox" id="allModules" checked> Toda la jornada</label><div class="checkbox-list" id="modulesList">'+state.slots.map((m,i)=>'<label><input type="checkbox" name="module" value="'+m.id+'" checked>M'+(i+1)+(m.start?' '+time(m):'')+'</label>').join('')+'</div></div>','Registrar ausencia'),f=>{let teacher=f.get('teacher'),date=f.get('date'),modules=f.getAll('module');if(!teacher||!date||!modules.length)return 'Completá el docente, la fecha y los módulos.';if(weekday(date)>4)return 'Seleccioná un día de lunes a viernes.';if(state.absences.some(a=>a.teacher===teacher&&a.date===date&&a.modules.some(m=>modules.includes(m))))return 'Ya hay una ausencia del mismo docente en esos módulos.';let impacted=state.replacements.filter(r=>{let a=state.absences.find(a=>a.id===r.absence),x=state.schedule.find(x=>x.id===r.classId);return r.teacher===teacher&&a?.date===date&&x&&modules.includes(x.module)});if(impacted.length&&!confirm('La ausencia afecta '+impacted.length+' reemplazos confirmados. Se marcarán sin cobertura. ¿Continuar?'))return 'No se guardó la ausencia.';state.replacements=state.replacements.filter(r=>!impacted.includes(r));state.absences.push({id:id(),teacher,date,modules,reason:String(f.get('reason')).trim()});current='absence';absenceFilter='all';toast('Ausencia registrada. Buscá soluciones para las clases afectadas.')});let all=document.querySelector('#allModules'),list=document.querySelector('#modulesList');all.onchange=()=>list.querySelectorAll('input').forEach(c=>c.checked=all.checked);list.onchange=()=>all.checked=[...list.querySelectorAll('input')].every(c=>c.checked)}
 function coverageGroup(c){return c.confirmed?'confirmed':c.declared?'declared':'unknown'}
 function coverModal(a,x){
@@ -1090,9 +1308,9 @@ function coverModal(a,x){
 function moduleModal(m){openModal(m?'Editar módulo':'Nuevo módulo',actionForm(field('Hora de inicio','<input type="time" name="start" required value="'+(m?.start||'')+'">')+field('Hora de fin','<input type="time" name="end" required value="'+(m?.end||'')+'">')),f=>{let start=f.get('start'),end=f.get('end');if(start>=end)return 'La hora de fin debe ser posterior a la de inicio.';if(state.slots.some(s=>s.id!==m?.id&&overlap(s,{start,end})))return 'El módulo se superpone con otro existente.';if((state.breaks||[]).some(b=>overlap(b,{start,end})))return 'El módulo se superpone con un recreo.';if(m)Object.assign(m,{start,end});else state.slots.push({id:id(),start,end});if(!state.sourceVersion&&state.slots.every(s=>s.start&&s.end))state.slots.sort((a,b)=>a.start.localeCompare(b.start));toast('Módulo guardado')})}
 function download(name,content,type){let url=URL.createObjectURL(new Blob([content],{type}));let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportCSV(){let rows=[['Curso','Materia','Docente','Día','Módulo','Desde','Hasta']];state.schedule.slice().sort((a,b)=>a.day-b.day||state.slots.indexOf(mBy(a.module))-state.slots.indexOf(mBy(b.module))).forEach(x=>{let l=lBy(x.load),m=mBy(x.module);rows.push([cBy(l.course)?.name,l.subject,teacherNames(l),DAYS[x.day],state.slots.indexOf(m)+1,m.start,m.end])});download('horarios-docentes.csv','\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8')}
-function validBackup(s){if(s?.availabilityDeclarations!==undefined&&(!Array.isArray(s.availabilityDeclarations)||!s.availabilityDeclarations.every(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&typeof r.teacher==='string'&&Array.isArray(r.windows)&&r.windows.every(w=>w&&Number.isInteger(w.day)&&w.day>=0&&w.day<5&&/^([01]\d|2[0-3]):[0-5]\d$/.test(w.start)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(w.end)&&w.start<w.end))))return false;if(!s||typeof s.school!=='string'||!['teachers','courses','loads','slots','schedule','absences','replacements'].every(k=>Array.isArray(s[k])))return false;let unique=a=>a.every(x=>typeof x.id==='string')&&new Set(a.map(x=>x.id)).size===a.length;if(!['teachers','courses','loads','slots','schedule','absences','replacements'].every(k=>unique(s[k])))return false;return s.teachers.every(t=>typeof t.name==='string'&&Array.isArray(t.subjects)&&t.subjects.every(x=>typeof x==='string')&&Array.isArray(t.unavailable)&&t.unavailable.every(x=>typeof x==='string'))&&s.courses.every(c=>typeof c.name==='string')&&s.slots.length>0&&s.slots.every(m=>(m.start===''&&m.end===''||/^\d\d:\d\d$/.test(m.start)&&/^\d\d:\d\d$/.test(m.end)&&m.start<m.end)&&!s.slots.some(n=>n.id!==m.id&&overlap(m,n)))&&s.loads.every(l=>teachersFor(l).every(t=>s.teachers.some(x=>x.id===t))&&s.courses.some(c=>c.id===l.course)&&typeof l.subject==='string'&&Number.isInteger(l.hours)&&l.hours>0)&&s.schedule.every(x=>s.loads.some(l=>l.id===x.load)&&s.slots.some(m=>m.id===x.module)&&Number.isInteger(x.day)&&x.day>=0&&x.day<5)&&s.absences.every(a=>s.teachers.some(t=>t.id===a.teacher)&&/^\d{4}-\d\d-\d\d$/.test(a.date)&&Array.isArray(a.modules)&&a.modules.every(m=>s.slots.some(x=>x.id===m)))&&s.replacements.every(r=>s.absences.some(a=>a.id===r.absence)&&s.schedule.some(x=>x.id===r.classId)&&s.teachers.some(t=>t.id===r.teacher))}
+function validBackup(s){if(s?.scheduleVersions!==undefined&&(!Array.isArray(s.scheduleVersions)||!s.scheduleVersions.every(validTimetableVersion)||new Set(s.scheduleVersions.map(v=>v.id)).size!==s.scheduleVersions.length))return false;if(s?.availabilityDeclarations!==undefined&&(!Array.isArray(s.availabilityDeclarations)||!s.availabilityDeclarations.every(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&typeof r.teacher==='string'&&Array.isArray(r.windows)&&r.windows.every(w=>w&&Number.isInteger(w.day)&&w.day>=0&&w.day<5&&/^([01]\d|2[0-3]):[0-5]\d$/.test(w.start)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(w.end)&&w.start<w.end))))return false;if(!s||typeof s.school!=='string'||!['teachers','courses','loads','slots','schedule','absences','replacements'].every(k=>Array.isArray(s[k])))return false;let unique=a=>a.every(x=>typeof x.id==='string')&&new Set(a.map(x=>x.id)).size===a.length;if(!['teachers','courses','loads','slots','schedule','absences','replacements'].every(k=>unique(s[k])))return false;return s.teachers.every(t=>typeof t.name==='string'&&Array.isArray(t.subjects)&&t.subjects.every(x=>typeof x==='string')&&Array.isArray(t.unavailable)&&t.unavailable.every(x=>typeof x==='string'))&&s.courses.every(c=>typeof c.name==='string')&&s.slots.length>0&&s.slots.every(m=>(m.start===''&&m.end===''||/^\d\d:\d\d$/.test(m.start)&&/^\d\d:\d\d$/.test(m.end)&&m.start<m.end)&&!s.slots.some(n=>n.id!==m.id&&overlap(m,n)))&&s.loads.every(l=>teachersFor(l).every(t=>s.teachers.some(x=>x.id===t))&&s.courses.some(c=>c.id===l.course)&&typeof l.subject==='string'&&Number.isInteger(l.hours)&&l.hours>0)&&s.schedule.every(x=>s.loads.some(l=>l.id===x.load)&&s.slots.some(m=>m.id===x.module)&&Number.isInteger(x.day)&&x.day>=0&&x.day<5)&&s.absences.every(a=>s.teachers.some(t=>t.id===a.teacher)&&/^\d{4}-\d\d-\d\d$/.test(a.date)&&Array.isArray(a.modules)&&a.modules.every(m=>s.slots.some(x=>x.id===m)))&&s.replacements.every(r=>s.absences.some(a=>a.id===r.absence)&&s.schedule.some(x=>x.id===r.classId)&&s.teachers.some(t=>t.id===r.teacher))}
 document.addEventListener('click',e=>{let page=e.target.closest('[data-page]');if(page){go(page.dataset.page);return}let b=e.target.closest('[data-action]');if(!b)return;e.preventDefault();let a=b.dataset.action,d=b.dataset;switch(a){
-case 'goto':go(d.page);break;case 'load-source':confirmAction('Cargar las 18 planillas','Se reemplazarán los datos de este navegador por los horarios impresos. Exportá una copia si necesitás conservar lo anterior.',()=>{localStorage.setItem(KEY+'-prev-demo',JSON.stringify(state));state=sourceState();filter={type:'course',course:state.courses[0].id,teacher:state.teachers[0].id};current='dashboard'});break;case 'modal-close':closeModal();break;case 'teacher-new':teacherModal();break;case 'teacher-edit':teacherModal(tBy(d.id));break;case 'teacher-delete':confirmAction('Eliminar docente','Se eliminarán sus cargas, clases, ausencias y coberturas asociadas.',()=>{let aa=state.absences.filter(a=>a.teacher===d.id).map(a=>a.id);removeLoads(state.loads.filter(l=>teaches(l,d.id)).map(l=>l.id));state.replacements=state.replacements.filter(r=>r.teacher!==d.id&&!aa.includes(r.absence));state.absences=state.absences.filter(a=>a.teacher!==d.id);state.teachers=state.teachers.filter(t=>t.id!==d.id);(state.availabilityDeclarations||[]).forEach(r=>{if(r.teacher===d.id)r.teacher=''})});break;
+case 'goto':go(d.page);break;case 'load-source':restoreOriginalTimetable();break;case 'modal-close':closeModal();break;case 'teacher-new':teacherModal();break;case 'teacher-edit':teacherModal(tBy(d.id));break;case 'teacher-delete':confirmAction('Eliminar docente','Se eliminarán sus cargas, clases, ausencias y coberturas asociadas.',()=>{let aa=state.absences.filter(a=>a.teacher===d.id).map(a=>a.id);removeLoads(state.loads.filter(l=>teaches(l,d.id)).map(l=>l.id));state.replacements=state.replacements.filter(r=>r.teacher!==d.id&&!aa.includes(r.absence));state.absences=state.absences.filter(a=>a.teacher!==d.id);state.teachers=state.teachers.filter(t=>t.id!==d.id);(state.availabilityDeclarations||[]).forEach(r=>{if(r.teacher===d.id)r.teacher=''})});break;
 case 'availability':availabilityModal(tBy(d.id));break;case 'ddjj-edit':declarationModal((state.availabilityDeclarations||[]).find(r=>r.id===d.id));break;case 'ddjj-new':declarationModal();break;case 'course-new':courseModal();break;case 'course-edit':courseModal(cBy(d.id));break;case 'course-delete':confirmAction('Eliminar curso','También se quitarán sus cargas horarias, clases y reemplazos.',()=>{removeLoads(state.loads.filter(l=>l.course===d.id).map(l=>l.id));state.courses=state.courses.filter(c=>c.id!==d.id)});break;case 'course-view':filter.type='course';filter.course=d.id;go('schedule');break;
 case 'load-new':loadModal();break;case 'load-edit':loadModal(lBy(d.id));break;case 'load-delete':confirmAction('Eliminar carga','Se quitarán también las clases y coberturas de esta materia.',()=>removeLoads([d.id]));break;case 'generate':generationModal();break;case 'slot':slotModal(Number(d.day),d.module,d.id);break;case 'slot-delete':manualRemove(d.id,false);break;case 'manual-remove':manualRemove(d.id,d.reduce==='yes');break;case 'manual-undo':if(manualUndo&&confirm('¿Deshacer el último ajuste manual?')){state=JSON.parse(manualUndo);manualUndo=null;change();toast('Último ajuste deshecho.')}break;
 case 'absence-new':absenceModal();break;case 'absence-delete':confirmAction('Eliminar ausencia','También se quitarán los reemplazos asociados.',()=>{state.absences=state.absences.filter(a=>a.id!==d.id);state.replacements=state.replacements.filter(r=>r.absence!==d.id)});break;case 'find-cover':coverModal(state.absences.find(a=>a.id===d.id),state.schedule.find(x=>x.id===d.class));break;
@@ -1100,13 +1318,21 @@ case 'cover-assign':{let a=state.absences.find(a=>a.id===d.id),x=state.schedule.
 case 'cover-delete':state.replacements=state.replacements.filter(r=>r.id!==d.id);change();toast('Cobertura quitada');break;
 case 'module-new':moduleModal();break;case 'module-edit':moduleModal(mBy(d.id));break;case 'module-delete':if(state.slots.length===1){toast('Debe existir al menos un módulo.');break}confirmAction('Eliminar módulo','Se quitarán las clases, coberturas y restricciones de ese módulo.',()=>{removeClasses(state.schedule.filter(x=>x.module===d.id).map(x=>x.id));state.slots=state.slots.filter(m=>m.id!==d.id);state.teachers.forEach(t=>{t.unavailable=t.unavailable.filter(k=>!k.endsWith(':'+d.id));t.confirmed=(t.confirmed||[]).filter(k=>!k.endsWith(':'+d.id))});state.absences.forEach(a=>a.modules=a.modules.filter(m=>m!==d.id));state.absences=state.absences.filter(a=>a.modules.length)});break;
 case 'clear-demo':confirmAction('Comenzar desde cero','Se eliminarán todos los datos actuales. Exportá una copia antes si querés conservarlos.',()=>{state=blank();filter={type:'course',course:'',teacher:''};current='dashboard'});break;case 'previous-source-backup':download('horariodocente-copia-anterior.json',localStorage.getItem(KEY+'-prev-demo'),'application/json');break;case 'backup':download('horariodocente-respaldo.json',JSON.stringify(state,null,2),'application/json');break;case 'import':document.querySelector('#importFile').click();break;case 'schedule-export':exportCSV();break;
+case 'version-save':saveVersionModal();break;
+case 'version-manager':versionsModal();break;
+case 'version-original':restoreOriginalTimetable();break;
+case 'version-clear':clearWeeklyTimetable();break;
+case 'version-restore':{let v=scheduleVersions().find(v=>v.id===d.id);if(v)restoreTimetable(v);break}
+case 'version-delete':deleteSavedTimetable(scheduleVersions().find(v=>v.id===d.id));break;
+case 'pending-toggle':pendingExpanded=d.expanded==='yes';render();break;
+case 'pending-class':openPendingClass(d.course,d.subject);break;
 }});
 let draggedClass='',dropTarget=null;
 document.addEventListener('dragstart',e=>{const b=e.target.closest?.('.slot.filled[draggable]');if(!b)return;draggedClass=b.dataset.id;b.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',draggedClass)});
 document.addEventListener('dragover',e=>{const b=e.target.closest?.('.slot');if(!draggedClass||!b)return;e.preventDefault();e.dataTransfer.dropEffect='move';if(dropTarget!==b){dropTarget?.classList.remove('drop-target');dropTarget=b;b.classList.add('drop-target')}});
 document.addEventListener('drop',e=>{const b=e.target.closest?.('.slot');if(!draggedClass||!b)return;e.preventDefault();const classId=draggedClass;dropTarget?.classList.remove('drop-target');dropTarget=null;draggedClass='';document.querySelector('.slot.dragging')?.classList.remove('dragging');manualMove(classId,Number(b.dataset.day),b.dataset.module)});
 document.addEventListener('dragend',()=>{document.querySelector('.slot.dragging')?.classList.remove('dragging');dropTarget?.classList.remove('drop-target');dropTarget=null;draggedClass=''});
-document.addEventListener('change',e=>{if(e.target.id==='scheduleType'){filter.type=e.target.value;render()}if(e.target.id==='scheduleTarget'){filter[filter.type]=e.target.value;render()}if(e.target.id==='absenceFilter'){absenceFilter=e.target.value;render()}if(e.target.id==='importFile'&&e.target.files.length){let f=e.target.files[0];f.text().then(raw=>{let s=JSON.parse(raw);if(!validBackup(s))throw Error('Formato de respaldo inválido.');if(confirm('¿Reemplazar los datos actuales con esta copia?')){state=s;applyInstitutionClock(state);applyDeclaredAvailability(state);change();toast('Copia importada')}}).catch(err=>toast(err.message))}});
+document.addEventListener('change',e=>{if(e.target.id==='scheduleType'){filter.type=e.target.value;render()}if(e.target.id==='scheduleTarget'){filter[filter.type]=e.target.value;render()}if(e.target.id==='pendingScope'){pendingScope=e.target.value;render()}if(e.target.id==='absenceFilter'){absenceFilter=e.target.value;render()}if(e.target.id==='importFile'&&e.target.files.length){let f=e.target.files[0];f.text().then(raw=>{let s=JSON.parse(raw);if(!validBackup(s))throw Error('Formato de respaldo inválido.');if(confirm('¿Reemplazar los datos actuales con esta copia?')){state=s;applyInstitutionClock(state);applyDeclaredAvailability(state);change();toast('Copia importada')}}).catch(err=>toast(err.message))}});
 document.addEventListener('submit',e=>{if(e.target.id==='schoolForm'){e.preventDefault();let n=new FormData(e.target).get('school').trim();if(n){state.school=n;change();toast('Institución guardada')}}});
 document.querySelector('#printBtn').onclick=()=>window.print();document.querySelector('#mobileToggle').onclick=()=>document.querySelector('#sidebar').classList.toggle('open');document.querySelector('#closeModal').onclick=closeModal;modal.onclick=e=>{if(e.target===modal)closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});render();
 
